@@ -4,6 +4,49 @@ A beginner-friendly image-classification project built with TensorFlow/Keras.
 It trains a Convolutional Neural Network (CNN) to classify an image as **cat**
 or **dog**, saves the trained model, and provides a simple Streamlit web app.
 
+
+## Improving Model Accuracy Using MobileNetV2 (Transfer Learning)
+
+### 1. Initial Model: Custom CNN
+Initially, I developed a Convolutional Neural Network (CNN) from scratch to classify images into two categories:
+- Cats
+- Dogs
+
+The initial model achieved a test accuracy of **80.82%**.
+
+### 2. Why I Switched to MobileNetV2
+
+To improve classification performance, I adopted **MobileNetV2**, a lightweight deep learning architecture developed for efficient image recognition.
+
+Instead of training an entire network from scratch, I used Transfer Learning with pretrained ImageNet weights. This allowed the model to benefit from features learned from a large image dataset.
+
+### 3. Improvements Implemented
+
+- **Transfer Learning:** Used pretrained MobileNetV2 weights from ImageNet.
+- **Image Resizing:** Standardized input images to 224 × 224 pixels.
+- **Data Augmentation:** Applied random horizontal flipping and image rotation to improve generalization.
+- **Binary Classification:** Used a sigmoid output layer to distinguish between cats and dogs.
+- **Optimization:** Used the Adam optimizer and binary cross-entropy loss.
+- **Batch Training:** Used a batch size of 32.
+- **Early Stopping:** Monitored validation loss to help prevent overfitting.
+
+### 4. Model Performance Comparison
+
+| Model | Test Accuracy |
+|---|---:|
+| Custom CNN | 80.82% |
+| MobileNetV2 | **98.96%** |
+
+The MobileNetV2 model achieved an improvement of **18.14 percentage points** over the initial CNN in my reported experiments.
+
+### 5. Final Outcome
+
+By implementing MobileNetV2 with Transfer Learning, I significantly improved the test accuracy of my Cats vs Dogs image classification project.
+
+The trained model is integrated with a Streamlit web application, allowing users to upload an image and receive a predicted class.
+
+**Technologies Used:** Python, TensorFlow, Keras, MobileNetV2, NumPy, Streamlit.
+
 ## 1. Project structure
 
 ```text
